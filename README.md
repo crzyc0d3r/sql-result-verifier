@@ -19,7 +19,7 @@ python -m unittest discover -s tests -v
 
 The demo reports a 5,000-cent reference total, two passing candidates and four rejected/incorrect candidates. A single-query run exits 1 for an incorrect result. All tables and records exist only in memory; the CLI cannot connect to a local or production database. Invalid reference queries abort scoring instead of producing misleading rewards.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility |
 |---|---|
@@ -29,16 +29,7 @@ The demo reports a 5,000-cent reference total, two passing candidates and four r
 | `requirements.txt` | Documents the standard-library runtime. |
 | `.gitignore` | Excludes bytecode, databases, secrets and generated output. |
 
-```mermaid
-flowchart LR
-    S[Synthetic SQLite snapshot] --> Q[Fresh query-only connection]
-    C[Candidate SQL] --> Q
-    Q --> G{Allowed and within budget?}
-    G -->|no| Z[Zero reward]
-    G -->|yes| R{Rows match reference?}
-    R -->|no| Z
-    R -->|yes| B[Correctness reward plus bounded work bonus]
-```
+![SQL Result Verifier · Architecture and data flow](docs/architecture.svg)
 
 ## References
 
